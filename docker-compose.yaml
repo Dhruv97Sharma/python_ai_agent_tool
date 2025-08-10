@@ -1,0 +1,27 @@
+services:
+  python-ai-agent-api:
+    build:
+      context: ./python_ai_agent_api
+      dockerfile: Dockerfile
+    container_name: python_ai_agent_api
+    ports:
+      - 5050:5000
+    # environment:
+    #   - API_KEY=your_api_key_here
+    #   - DATABASE_URL=your_database_url_here
+    command: uvicorn main:app --host 0.0.0.0 --port 5000 --reload
+    env_file:
+      - .env.local
+    # volumes:
+    #   - ./python_ai_agent_api/app:/app
+    develop:
+      watch:
+        - action: rebuild
+          path: ./python_ai_agent_api/app/requirements.txt
+          target: rebuild
+        - action: sync
+          path: ./python_ai_agent_api/app/
+          target: /app
+        - action: rebuild
+          path: ./python_ai_agent_api/Dockerfile
+          target: rebuild
